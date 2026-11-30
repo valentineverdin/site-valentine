@@ -94,26 +94,31 @@ def tete(lang, titre, description, chemin, jumelle, profondeur, extra=""):
 
 def entete(lang, profondeur, jumelle):
     haut = "../" * profondeur
+    # `base` pointe vers la racine de la langue : la racine du site en FR,
+    # le dossier /en/ en anglais. Tous les liens internes partent de là.
+    base = haut + ("" if lang == "fr" else "en/")
     if lang == "fr":
-        liens = [(f"{haut}#digestif", "Troubles digestifs"),
-                 (f"{haut}#femme", "Santé de la femme"),
-                 (f"{haut}#methode", "Ma méthode"),
-                 (f"{haut}deroulement-et-tarifs/", "Déroulement et tarifs"),
-                 (f"{haut}a-propos/", "À propos"),
-                 (f"{haut}rendez-vous/", "Prendre rendez-vous")]
+        liens = [(f"{base}#digestif", "Troubles digestifs"),
+                 (f"{base}#femme", "Santé de la femme"),
+                 (f"{base}#methode", "Ma méthode"),
+                 (f"{base}deroulement-et-tarifs/", "Déroulement et tarifs"),
+                 (f"{base}a-propos/", "À propos"),
+                 (f"{base}blog/", "Blog"),
+                 (f"{base}rendez-vous/", "Prendre rendez-vous")]
         sous = "Diététicienne · Nutritionniste"
         bouton, autre_lang, aria = "Prendre rendez‑vous", "EN", "View this site in English"
     else:
-        liens = [(f"{haut}#digestif", "Gut health"),
-                 (f"{haut}#femme", "Women's health"),
-                 (f"{haut}#methode", "My method"),
-                 (f"{haut}how-it-works-fees/", "How it works &amp; fees"),
-                 (f"{haut}about/", "About"),
-                 (f"{haut}book-an-appointment/", "Book an appointment")]
+        liens = [(f"{base}#digestif", "Gut health"),
+                 (f"{base}#femme", "Women's health"),
+                 (f"{base}#methode", "My method"),
+                 (f"{base}how-it-works-fees/", "How it works &amp; fees"),
+                 (f"{base}about/", "About"),
+                 (f"{base}blog/", "Blog"),
+                 (f"{base}book-an-appointment/", "Book an appointment")]
         sous = "Dietitian · Nutritionist"
         bouton, autre_lang, aria = "Book an appointment", "FR", "Voir ce site en français"
     nav = "\n      ".join(f'<a class="navlink" href="{u}">{t}</a>' for u, t in liens)
-    rdv = f"{haut}rendez-vous/" if lang == "fr" else f"{haut}book-an-appointment/"
+    rdv = f"{base}rendez-vous/" if lang == "fr" else f"{base}book-an-appointment/"
     return f"""<header style="width:100%;background:#F6F1E9;border-bottom:1px solid #E2DAC8">
   <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding-top:1.1rem;padding-bottom:1.1rem">
     <a href="{haut}" style="display:flex;flex-direction:column;line-height:1.05;margin-right:auto">
@@ -134,13 +139,15 @@ def entete(lang, profondeur, jumelle):
 
 def pied(lang, profondeur):
     haut = "../" * profondeur
+    base = haut + ("" if lang == "fr" else "en/")
     i = IDENTITE
     if lang == "fr":
         metier = "Diététicienne‑nutritionniste · troubles digestifs &amp; santé de la femme"
         titres = ("Navigation", "Contact")
-        liens = [(f"{haut}deroulement-et-tarifs/", "Déroulement et tarifs"),
-                 (f"{haut}rendez-vous/", "Prendre rendez-vous"),
-                 (f"{haut}contact/", "Contact")]
+        liens = [(f"{base}deroulement-et-tarifs/", "Déroulement et tarifs"),
+                 (f"{base}blog/", "Blog"),
+                 (f"{base}rendez-vous/", "Prendre rendez-vous"),
+                 (f"{base}contact/", "Contact")]
         legal = (f'<a href="{haut}mentions-legales.html" style="color:#B9C1B4;text-decoration:underline">Mentions légales</a> · '
                  f'<a href="{haut}confidentialite.html" style="color:#B9C1B4;text-decoration:underline">Politique de confidentialité (RGPD)</a>')
         mentions = (f"{i['societe']} · BCE {i['bce']} · N° d'agrément diététicien {i['agrement']} · "
@@ -148,9 +155,10 @@ def pied(lang, profondeur):
     else:
         metier = "Dietitian‑nutritionist · digestive disorders &amp; women's health"
         titres = ("Navigation", "Contact")
-        liens = [(f"{haut}how-it-works-fees/", "How it works &amp; fees"),
-                 (f"{haut}book-an-appointment/", "Book an appointment"),
-                 (f"{haut}contact/", "Contact")]
+        liens = [(f"{base}how-it-works-fees/", "How it works &amp; fees"),
+                 (f"{base}blog/", "Blog"),
+                 (f"{base}book-an-appointment/", "Book an appointment"),
+                 (f"{base}contact/", "Contact")]
         legal = (f'<a href="{SITE}/mentions-legales.html" hreflang="fr" lang="fr" style="color:#B9C1B4;text-decoration:underline">Mentions légales (in French)</a> · '
                  f'<a href="{SITE}/confidentialite.html" hreflang="fr" lang="fr" style="color:#B9C1B4;text-decoration:underline">Privacy policy (in French)</a>')
         mentions = (f"{i['societe']} · Company number {i['bce']} · Dietitian registration {i['agrement']} · "
@@ -185,7 +193,8 @@ def pied(lang, profondeur):
 def barre_mobile(lang, profondeur):
     """Bouton de rendez-vous fixé en bas de l'écran, sur téléphone uniquement."""
     haut = "../" * profondeur
-    cible = f"{haut}rendez-vous/" if lang == "fr" else f"{haut}book-an-appointment/"
+    base = haut + ("" if lang == "fr" else "en/")
+    cible = f"{base}rendez-vous/" if lang == "fr" else f"{base}book-an-appointment/"
     texte = "Prendre rendez‑vous" if lang == "fr" else "Book an appointment"
     return f"""<div class="barre-rdv"><a href="{cible}" class="btn btn-primary" style="width:100%;justify-content:center">{texte}</a></div>
 """
@@ -690,6 +699,342 @@ def page_apropos(lang):
     return chemin, html
 
 
+# ---------------------------------------------------------------- blog
+# Un article = une entrée ici. Pour en ajouter un, on écrit sa fonction
+# de contenu et on l'inscrit dans ARTICLES (et dans main + sitemap.xml).
+def article_sibo(lang):
+    """Contenu de l'article SIBO, dans les deux langues. Texte de Valentine."""
+    if lang == "fr":
+        meta = {
+            "chemin": "/blog/sibo-ou-intestin-irritable/",
+            "jumelle": "/en/blog/sibo-or-ibs/",
+            "titre": "SIBO ou intestin irritable : la différence | V. Verdin",
+            "desc": ("Ballonnements, transit en dents de scie, fatigue… Et si votre « intestin "
+                     "irritable » cachait un SIBO ? Comment faire la différence, et agir."),
+            "h1": "SIBO ou syndrome de l'intestin irritable : comment faire la différence ?",
+            "date_iso": "2026-11-16", "date_aff": "16 novembre 2026",
+            "lede": ("Des ballonnements qui reviennent, un transit qui passe de la constipation à "
+                     "la diarrhée, des lourdeurs après les repas, parfois des nausées. Vous avez "
+                     "peut-être déjà entendu « c'est l'intestin irritable » ou « c'est le stress », "
+                     "et passé plusieurs examens qui « ne montrent rien ». Et si une partie de "
+                     "l'explication se trouvait dans votre flore intestinale ?"),
+            "hero_alt": "Un bol repas coloré et gourmand : tofu, légumes rôtis, betterave et tomates",
+            "cta_titre": "Vous vous reconnaissez ?",
+            "cta_texte": ("Si ces symptômes vous parlent, un accompagnement structuré peut vous "
+                          "aider à y voir clair et à retrouver un confort digestif durable."),
+            "cta_bouton": "Prendre rendez‑vous",
+            "disclaimer": "Cet article est informatif et ne remplace pas un avis médical personnalisé.",
+            "auteur_url": "/a-propos/",
+        }
+        blocs = [
+            ("h2", "Le syndrome de l'intestin irritable : souvent un diagnostic « par défaut »"),
+            ("p", "Le syndrome de l'intestin irritable (SII) se pose sur des critères cliniques, "
+                  "les critères de Rome IV, lorsque la gastroscopie, la coloscopie et les analyses "
+                  "ne révèlent rien d'anormal. C'est utile, mais frustrant : on décrit les "
+                  "symptômes sans en nommer la cause. Or on sait aujourd'hui qu'une grande partie "
+                  "des personnes étiquetées « intestin irritable » présentent en réalité un "
+                  "déséquilibre de la flore intestinale."),
+            ("h2", "SIBO, IMO, ISO : trois déséquilibres, pas un seul"),
+            ("p", "Tous les déséquilibres ne se ressemblent pas, et le type oriente la prise en charge :"),
+            ("ul", [
+                "<strong>SIBO (hydrogène)</strong> : une prolifération de bactéries dans "
+                "l'intestin grêle ; souvent une alternance constipation / diarrhée, avec "
+                "ballonnements et gaz.",
+                "<strong>IMO (méthane)</strong> : lié à des micro-organismes qui produisent trop "
+                "de méthane ; plutôt de la constipation, avec une tendance à prendre du poids "
+                "facilement et à avoir du mal à en perdre.",
+                "<strong>ISO (sulfure d'hydrogène)</strong> : plutôt des crampes, des urgences et "
+                "de la diarrhée.",
+            ]),
+            ("p", "Et il existe des <strong>dysbioses mixtes</strong>, où deux voire trois de ces "
+                  "gaz coexistent. Ce n'est pas plus difficile à soigner : il faut simplement le "
+                  "savoir pour adapter le traitement."),
+            ("img", "sibo-legumes.jpg", "Une salade de légumes frais et colorés sur une table en bois"),
+            ("h2", "Des signes qui vont au-delà du ventre"),
+            ("p", "Un déséquilibre de la flore ne se limite pas au digestif. Il s'accompagne "
+                  "souvent de fatigue, de brouillard mental, de coups de pompe après les repas, "
+                  "de fringales de sucre, de troubles du sommeil, d'irritabilité, parfois d'une "
+                  "peau plus sèche ou d'une chute de cheveux. Il peut aussi entretenir des "
+                  "<strong>carences</strong> (fer et ferritine, vitamine B12, zinc) : les "
+                  "micro-organismes en excès consomment ces nutriments et gênent leur absorption, "
+                  "un cercle qui alimente la fatigue."),
+            ("h2", "Comment on confirme : le test respiratoire"),
+            ("p", "Le test respiratoire est simple et non invasif. On avale un sucre, puis on "
+                  "souffle dans de petits tubes toutes les 20 minutes pendant environ deux heures ; "
+                  "on mesure l'hydrogène et le méthane expirés. Cela permet de distinguer un SIBO "
+                  "d'un IMO, et de repérer où se situe le déséquilibre. Il peut se faire à domicile "
+                  "ou en centre ; une prescription de votre médecin traitant permet un "
+                  "remboursement partiel."),
+            ("callout", "Bon à savoir : une réaction en toute fin de test oriente plutôt vers une "
+                        "<strong>fermentation colique</strong> (dans le côlon) que vers un SIBO de "
+                        "l'intestin grêle, une nuance qui change la lecture du résultat."),
+            ("h2", "Ce qu'on peut faire (et ce n'est pas un régime à vie)"),
+            ("p", "La bonne nouvelle, c'est que ça se travaille, par étapes :"),
+            ("ul", [
+                "<strong>Un régime pauvre en FODMAP en 3 phases</strong> : une phase d'éviction "
+                "(environ 4 semaines), puis une phase de réintroduction (4 à 6 semaines), puis la "
+                "personnalisation. Important : le gluten n'est souvent pas le vrai coupable, ce "
+                "sont les <em>fructanes</em>. C'est pourquoi un pain au levain passe souvent très bien.",
+                "<strong>Un traitement pour assainir la flore</strong> : selon le type de "
+                "déséquilibre et toujours en lien avec votre médecin, il peut s'agir de "
+                "phytothérapie ou d'antibiotiques ciblés, suivis de probiotiques pour reconstituer "
+                "une flore équilibrée.",
+                "<strong>Un travail sur l'axe intestin-cerveau</strong> : stimuler le nerf vague, "
+                "la respiration (cohérence cardiaque), une mastication plus lente, un jeûne "
+                "nocturne d'environ 12 heures. Des gestes simples, mais qui changent beaucoup.",
+            ]),
+            ("img", "sibo-pain-levain.jpg", "Une tranche de pain au levain croustillant sur une planche en bois"),
+            ("p", "L'objectif n'est jamais de restreindre à vie, mais d'identifier vos véritables "
+                  "déclencheurs pour réélargir votre alimentation en confiance."),
+            ("h2", "En résumé"),
+            ("p", "Un « intestin irritable » n'est ni une fatalité ni une impasse. Derrière "
+                  "l'étiquette se cache souvent un déséquilibre qu'on peut objectiver grâce au "
+                  "test respiratoire, puis corriger par étapes."),
+        ]
+    else:
+        meta = {
+            "chemin": "/en/blog/sibo-or-ibs/",
+            "jumelle": "/blog/sibo-ou-intestin-irritable/",
+            "titre": "SIBO or IBS: how to tell them apart | V. Verdin",
+            "desc": ("Bloating, a transit that swings, fatigue… What if your « irritable bowel » "
+                     "were hiding a SIBO? How to tell the difference, and what to do about it."),
+            "h1": "SIBO or irritable bowel syndrome: how to tell the difference?",
+            "date_iso": "2026-11-16", "date_aff": "16 November 2026",
+            "lede": ("Bloating that keeps coming back, a transit that swings from constipation to "
+                     "diarrhoea, heaviness after meals, sometimes nausea. You may already have been "
+                     "told « it's irritable bowel » or « it's stress », and had several tests that "
+                     "« show nothing ». What if part of the explanation lay in your gut flora?"),
+            "hero_alt": "A colourful, hearty bowl: tofu, roasted vegetables, beetroot and tomatoes",
+            "cta_titre": "Does this sound like you?",
+            "cta_texte": ("If these symptoms speak to you, structured support can help you see "
+                          "clearly and regain lasting digestive comfort."),
+            "cta_bouton": "Book an appointment",
+            "disclaimer": "This article is informational and does not replace personalised medical advice.",
+            "auteur_url": "/en/about/",
+        }
+        blocs = [
+            ("h2", "Irritable bowel syndrome: often a diagnosis « by default »"),
+            ("p", "Irritable bowel syndrome (IBS) is diagnosed on clinical criteria, the Rome IV "
+                  "criteria, when gastroscopy, colonoscopy and lab tests reveal nothing abnormal. "
+                  "That is useful, but frustrating: it describes the symptoms without naming the "
+                  "cause. Yet we now know that a large share of people labelled with « irritable "
+                  "bowel » in fact have an imbalance of the gut flora."),
+            ("h2", "SIBO, IMO, ISO: three imbalances, not one"),
+            ("p", "Not all imbalances are alike, and the type guides the treatment:"),
+            ("ul", [
+                "<strong>SIBO (hydrogen)</strong>: an overgrowth of bacteria in the small "
+                "intestine; often alternating constipation / diarrhoea, with bloating and gas.",
+                "<strong>IMO (methane)</strong>: linked to micro-organisms that produce too much "
+                "methane; rather constipation, with a tendency to gain weight easily and struggle "
+                "to lose it.",
+                "<strong>ISO (hydrogen sulphide)</strong>: rather cramps, urgency and diarrhoea.",
+            ]),
+            ("p", "And there are <strong>mixed dysbioses</strong>, where two or even three of "
+                  "these gases coexist. It is no harder to treat: you simply need to know, so the "
+                  "treatment can be adapted."),
+            ("img", "sibo-legumes.jpg", "A fresh, colourful vegetable salad on a wooden table"),
+            ("h2", "Signs that go beyond the gut"),
+            ("p", "An imbalance of the flora is not limited to digestion. It often comes with "
+                  "fatigue, brain fog, energy slumps after meals, sugar cravings, disturbed sleep, "
+                  "irritability, sometimes drier skin or hair loss. It can also sustain "
+                  "<strong>deficiencies</strong> (iron and ferritin, vitamin B12, zinc): the "
+                  "micro-organisms in excess consume these nutrients and hinder their absorption, "
+                  "a loop that feeds the fatigue."),
+            ("h2", "How we confirm it: the breath test"),
+            ("p", "The breath test is simple and non-invasive. You swallow a sugar, then breathe "
+                  "into small tubes every 20 minutes for about two hours; the exhaled hydrogen and "
+                  "methane are measured. This makes it possible to tell a SIBO from an IMO, and to "
+                  "locate where the imbalance lies. It can be done at home or in a centre; a "
+                  "prescription from your GP allows partial reimbursement."),
+            ("callout", "Good to know: a reaction right at the end of the test points rather to "
+                        "<strong>colonic fermentation</strong> (in the colon) than to a SIBO of "
+                        "the small intestine, a nuance that changes how the result is read."),
+            ("h2", "What can be done (and it is not a diet for life)"),
+            ("p", "The good news is that it can be worked on, step by step:"),
+            ("ul", [
+                "<strong>A three-phase low-FODMAP diet</strong>: an elimination phase (about 4 "
+                "weeks), then a reintroduction phase (4 to 6 weeks), then personalisation. "
+                "Important: gluten is often not the real culprit, the <em>fructans</em> are. That "
+                "is why sourdough bread is often well tolerated.",
+                "<strong>Treatment to rebalance the flora</strong>: depending on the type of "
+                "imbalance and always in liaison with your doctor, this may be herbal medicine or "
+                "targeted antibiotics, followed by probiotics to rebuild a balanced flora.",
+                "<strong>Work on the gut-brain axis</strong>: stimulating the vagus nerve, "
+                "breathing (heart coherence), slower chewing, an overnight fast of about 12 hours. "
+                "Simple steps, but ones that make a big difference.",
+            ]),
+            ("img", "sibo-pain-levain.jpg", "A slice of crusty sourdough bread on a wooden board"),
+            ("p", "The goal is never to restrict for life, but to identify your true triggers so "
+                  "you can widen your diet again with confidence."),
+            ("h2", "In short"),
+            ("p", "An « irritable bowel » is neither a fate nor a dead end. Behind the label often "
+                  "hides an imbalance that can be objectified with the breath test, then corrected "
+                  "step by step."),
+        ]
+    meta["hero"] = "hero-sibo.jpg"
+    return meta, blocs
+
+
+# Liste des articles (du plus récent au plus ancien), pour l'index du blog.
+ARTICLES = [article_sibo]
+
+
+def rendre_blocs(blocs, haut):
+    out = []
+    for b in blocs:
+        if b[0] == "h2":
+            out.append(f'    <h2 style="margin:2.6rem 0 .8rem;font-size:clamp(1.5rem,2.6vw,1.9rem)">{b[1]}</h2>')
+        elif b[0] == "p":
+            out.append(f'    <p style="color:#39433C;line-height:1.8;margin:0 0 1.1rem">{b[1]}</p>')
+        elif b[0] == "ul":
+            items = "\n".join(
+                f'      <li style="margin:.6rem 0;padding-left:.3rem;line-height:1.75;color:#39433C">{it}</li>'
+                for it in b[1])
+            out.append(f'    <ul style="margin:0 0 1.3rem;padding-left:1.2rem">\n{items}\n    </ul>')
+        elif b[0] == "callout":
+            out.append(f'    <p style="margin:1.6rem 0;padding:1.1rem 1.3rem;background:#E8EEE6;'
+                       f'border-left:3px solid #8FA68E;border-radius:6px;line-height:1.7;'
+                       f'color:#39433C">{b[1]}</p>')
+        elif b[0] == "img":
+            out.append(f'    <img src="{haut}assets/{b[1]}" alt="{b[2]}" loading="lazy" '
+                       f'decoding="async" width="1600" height="1067" style="width:100%;'
+                       f'height:clamp(220px,32vw,380px);object-fit:cover;object-position:center;'
+                       f'border-radius:10px;display:block;margin:1.8rem 0;background:#E8EEE6">')
+    return "\n".join(out)
+
+
+def article_json(meta, lang):
+    import json
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": meta["h1"],
+        "description": meta["desc"],
+        "image": f"{SITE}/assets/{meta['hero']}",
+        "datePublished": meta["date_iso"],
+        "dateModified": meta["date_iso"],
+        "inLanguage": "fr-BE" if lang == "fr" else "en",
+        "author": {"@type": "Person", "name": "Valentine Verdin",
+                   "url": SITE + meta["auteur_url"]},
+        "publisher": {"@type": "Organization", "name": IDENTITE["societe"]},
+        "mainEntityOfPage": f"{SITE}{meta['chemin']}",
+    }, ensure_ascii=False, indent=2)
+
+
+def page_article(fabrique, lang):
+    meta, blocs = fabrique(lang)
+    prof = 2 if lang == "fr" else 3
+    haut = "../" * prof
+    retour = "../"            # l'index du blog est le dossier parent
+    retour_txt = "← Tous les articles" if lang == "fr" else "← All articles"
+    par = "Par" if lang == "fr" else "By"
+    extra = bloc_json(article_json(meta, lang))
+    html = tete(lang, meta["titre"], meta["desc"], meta["chemin"], meta["jumelle"], prof, extra)
+    html += entete(lang, prof, meta["jumelle"])
+    html += f"""<main>
+<article>
+<section style="width:100%;background:#F6F1E9">
+  <div class="wrap sct" style="max-width:800px">
+    <p style="margin:0 0 1rem"><a href="{retour}" class="navlink" style="color:#B46A44;font-weight:600">{retour_txt}</a></p>
+    <h1 style="margin:0;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.15">{meta['h1']}</h1>
+    <p style="margin:1.1rem 0 0;color:#8A7E6B;font-size:.95rem">{par} Valentine Verdin · <time datetime="{meta['date_iso']}">{meta['date_aff']}</time></p>
+    <p class="lede" style="margin-top:1.4rem">{meta['lede']}</p>
+    <img src="{haut}assets/{meta['hero']}" alt="{meta['hero_alt']}" loading="eager"
+         decoding="async" width="1600" height="1067" style="width:100%;
+         height:clamp(240px,34vw,440px);object-fit:cover;object-position:center;
+         border-radius:12px;display:block;margin:1.8rem 0 0;background:#E8EEE6">
+  </div>
+</section>
+
+<section style="width:100%;background:#FBF8F1;border-top:1px solid #E6DECB">
+  <div class="wrap sct" style="max-width:720px">
+{rendre_blocs(blocs, haut)}
+  </div>
+</section>
+
+<section style="width:100%;background:#2F3A33;color:#F2ECDF">
+  <div class="wrap sct" style="max-width:720px">
+    <h2 style="margin:0;font-size:clamp(1.6rem,3vw,2.2rem);color:#F6F1E9">{meta['cta_titre']}</h2>
+    <p style="margin-top:1rem;line-height:1.7;color:#D8D2C4">{meta['cta_texte']}</p>
+    <a href="{RDV}" class="btn btn-primary" rel="noopener" target="_blank" style="margin-top:1.8rem;background:#E0A684;color:#2F3A33">{meta['cta_bouton']}</a>
+    <p style="margin-top:2rem;font-size:.85rem;color:#9FA79B;font-style:italic">{meta['disclaimer']}</p>
+  </div>
+</section>
+</article>
+</main>
+{barre_mobile(lang, prof)}"""
+    html += pied(lang, prof)
+    return meta["chemin"], html
+
+
+def page_blog(lang):
+    prof = 1 if lang == "fr" else 2
+    haut = "../" * prof
+    if lang == "fr":
+        chemin, jumelle = "/blog/", "/en/blog/"
+        titre = "Blog, Valentine Verdin, diététicienne à Bruxelles"
+        desc = ("Articles de Valentine Verdin, diététicienne-nutritionniste à Bruxelles, sur les "
+                "troubles digestifs, le SIBO, le SII, le microbiote et la santé de la femme.")
+        h1 = "Le blog"
+        intro = ("Des articles clairs et pratiques sur la digestion, le microbiote et la santé "
+                 "de la femme, pour mieux comprendre votre corps et savoir quoi faire.")
+        lire = "Lire l'article →"
+    else:
+        chemin, jumelle = "/en/blog/", "/blog/"
+        titre = "Blog, Valentine Verdin, dietitian in Brussels"
+        desc = ("Articles by Valentine Verdin, dietitian-nutritionist in Brussels, on digestive "
+                "disorders, SIBO, IBS, the microbiome and women's health in everyday life.")
+        h1 = "The blog"
+        intro = ("Clear, practical articles on digestion, the gut microbiome and women's health, "
+                 "to help you understand your body and know what to do.")
+        lire = "Read the article →"
+
+    cartes = []
+    for fabrique in ARTICLES:
+        meta, _ = fabrique(lang)
+        cartes.append(f"""      <article class="card" style="flex:1 1 320px;min-width:0;max-width:420px;padding:0;overflow:hidden">
+        <a href="{meta['chemin'].split('/')[-2]}/" style="display:block">
+          <img src="{haut}assets/{meta['hero']}" alt="{meta['hero_alt']}" loading="lazy" decoding="async" width="1600" height="1067" style="width:100%;height:200px;object-fit:cover;display:block;background:#E8EEE6">
+        </a>
+        <div style="padding:1.3rem 1.4rem 1.5rem">
+          <p style="margin:0 0 .5rem;color:#8A7E6B;font-size:.82rem"><time datetime="{meta['date_iso']}">{meta['date_aff']}</time></p>
+          <h2 style="margin:0;font-size:1.2rem;line-height:1.3"><a href="{meta['chemin'].split('/')[-2]}/" style="color:#2F3A33;text-decoration:none">{meta['h1']}</a></h2>
+          <p style="margin:.7rem 0 1.1rem;color:#4A544C;line-height:1.6;font-size:.95rem">{meta['desc']}</p>
+          <a href="{meta['chemin'].split('/')[-2]}/" class="navlink" style="color:#B46A44;font-weight:600">{lire}</a>
+        </div>
+      </article>""")
+
+    import json
+    blog_json = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "Valentine Verdin",
+        "url": f"{SITE}{chemin}",
+        "inLanguage": "fr-BE" if lang == "fr" else "en",
+        "blogPost": [{"@type": "BlogPosting", "headline": m["h1"],
+                      "url": f"{SITE}{m['chemin']}", "datePublished": m["date_iso"]}
+                     for m in (f(lang)[0] for f in ARTICLES)],
+    }, ensure_ascii=False, indent=2)
+
+    extra = bloc_json(blog_json)
+    html = tete(lang, titre, desc, chemin, jumelle, prof, extra)
+    html += entete(lang, prof, jumelle)
+    html += f"""<main>
+<section style="width:100%;background:#F6F1E9">
+  <div class="wrap sct">
+    <h1 style="margin:0;font-size:clamp(2rem,4.2vw,3.2rem)">{h1}</h1>
+    <p class="lede" style="margin-top:1.2rem;max-width:62ch">{intro}</p>
+    <div style="margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:1.8rem">
+{chr(10).join(cartes)}
+    </div>
+  </div>
+</section>
+</main>
+{barre_mobile(lang, prof)}"""
+    html += pied(lang, prof)
+    return chemin, html
+
+
 def page_404():
     titre = "Page introuvable, Valentine Verdin"
     desc = ("Cette page n'existe pas, ou bien elle a été déplacée. Retournez à l'accueil du site de "
@@ -757,9 +1102,13 @@ def ecrire(chemin, contenu):
 
 def main():
     produites = []
-    for fabrique in (page_tarifs, page_rdv, page_contact, page_apropos):
+    for fabrique in (page_tarifs, page_rdv, page_contact, page_apropos, page_blog):
         for lang in ("fr", "en"):
             chemin, html = fabrique(lang)
+            produites.append((chemin, ecrire(chemin, html)))
+    for article in ARTICLES:
+        for lang in ("fr", "en"):
+            chemin, html = page_article(article, lang)
             produites.append((chemin, ecrire(chemin, html)))
     chemin, html = page_404()
     produites.append((chemin, ecrire(chemin, html)))

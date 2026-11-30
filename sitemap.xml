@@ -67,4 +67,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/contact/"/>
   </url>
+  <url>
+    <loc>https://www.valentineverdin.be/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/"/>
+  </url>
+  <url>
+    <loc>https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/sibo-or-ibs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/"/>
+  </url>
+  <url>
+    <loc>https://www.valentineverdin.be/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/"/>
+  </url>
+  <url>
+    <loc>https://www.valentineverdin.be/en/blog/sibo-or-ibs/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/sibo-or-ibs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/"/>
+  </url>
 </urlset>
