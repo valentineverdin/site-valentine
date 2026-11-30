@@ -609,6 +609,42 @@ def page_apropos(lang):
                "nutrition anti-inflammatoire et longévité · nutrition du sport, formée par "
                "Nouchka Simic.")
         t_rdv = "Prendre rendez‑vous"
+        t_histoire = "Mon histoire"
+        histoire = [
+            "Je suis belge, née à Rio de Janeiro, au Brésil. C'est vers 15-16 ans que la "
+            "nutrition a commencé à me passionner : j'ai pris conscience que certains aliments "
+            "nous font du bien, et que d'autres, en excès, peuvent nous rendre malades.",
+            "Un détail m'a marquée. Je me demandais ce qui fait qu'une tomate est une tomate : "
+            "sa forme, sa couleur, sa tenue. J'ai fini par en chercher la composition, et j'ai "
+            "compris que tout cela, au fond, c'était de la chimie. Le jour où mes parents m'ont "
+            "demandé ce que je voulais étudier, la réponse était une évidence, pour eux comme "
+            "pour moi : la nutrition et la diététique. C'est de là que vient mon approche très "
+            "scientifique du métier.",
+        ]
+        t_vision = "Ma vision de la santé"
+        vision = [
+            "J'ai toujours été quelqu'un d'empathique, qui aime aider les autres. Allier cette "
+            "envie d'aider et ma passion pour la nutrition, c'est devenu mon <strong>ikigai</strong> : "
+            "un concept japonais qui désigne la raison d'être, ce qui donne du sens à nos "
+            "journées, à la croisée de ce que l'on aime, de ce pour quoi l'on est fait et de ce "
+            "qui est utile aux autres. Pour rester à la hauteur, je me forme en continu et je "
+            "lis très régulièrement des articles scientifiques, au plus près de l'actualité de "
+            "la recherche.",
+            "Pour moi, la santé, c'est prendre soin de son corps, mais aussi de son mental. Mon "
+            "objectif est que chacun se sente bien dans sa peau. C'est pour cela que je le "
+            "répète : le poids n'est pas qu'un chiffre sur la balance. Résumer une personne à "
+            "« vous pesez tant, vous devez perdre tant », c'est passer à côté de l'essentiel. Je "
+            "vous aide à trouver un poids qui vous convienne à vous d'abord, et qui vous garde "
+            "en bonne santé.",
+            "Car ce qui m'anime vraiment, c'est la <strong>longévité</strong> : non pas seulement "
+            "vivre longtemps, mais vieillir en bonne santé. Tout ce que je propose, qu'il "
+            "s'agisse de troubles digestifs, de perte de poids ou de nutrition du sport, "
+            "s'inscrit dans cette vision. Il s'agit d'agir sur l'hygiène de vie pour réduire les "
+            "facteurs de risque des maladies de civilisation. L'alimentation en est un pilier "
+            "fondamental, mais pas le seul : la gestion du stress, l'activité physique et "
+            "l'environnement, social comme personnel, comptent tout autant. Ce sont toutes ces "
+            "dimensions que je prends en compte dans mon accompagnement.",
+        ]
     else:
         chemin, jumelle = "/en/about/", "/a-propos/"
         titre = "About, Valentine Verdin, dietitian in Brussels"
@@ -638,6 +674,38 @@ def page_apropos(lang):
                "anti-inflammatory nutrition and longevity · sports nutrition, trained by "
                "Nouchka Simic.")
         t_rdv = "Book an appointment"
+        t_histoire = "My story"
+        histoire = [
+            "I am Belgian, born in Rio de Janeiro, Brazil. It was around the age of 15 or 16 that "
+            "nutrition began to fascinate me: I realised that some foods are good for us, while "
+            "others, in excess, can make us ill.",
+            "One detail stayed with me. I kept wondering what makes a tomato a tomato: its shape, "
+            "its colour, the way it holds together. I ended up looking up its composition, and I "
+            "understood that all of it, in the end, was chemistry. The day my parents asked what "
+            "I wanted to study, the answer was obvious, to them as much as to me: nutrition and "
+            "dietetics. That is where my very scientific approach to the profession comes from.",
+        ]
+        t_vision = "My view of health"
+        vision = [
+            "I have always been an empathetic person, someone who likes to help others. Bringing "
+            "together this wish to help and my passion for nutrition became my "
+            "<strong>ikigai</strong>: a Japanese concept for one's reason for being, what gives "
+            "meaning to our days, at the crossroads of what we love, what we are made for and "
+            "what is useful to others. To stay at my best, I train continuously and read "
+            "scientific articles very regularly, keeping as close as possible to current research.",
+            "For me, health means taking care of your body, but also of your mind. My aim is for "
+            "everyone to feel good in their own skin. That is why I keep saying it: weight is not "
+            "just a number on the scale. Reducing a person to « you weigh this much, you must "
+            "lose that much » misses the essential. I help you find a weight that suits you first "
+            "of all, and that keeps you healthy.",
+            "Because what truly drives me is <strong>longevity</strong>: not simply living long, "
+            "but ageing in good health. Everything I offer, whether for digestive disorders, "
+            "weight loss or sports nutrition, is part of this vision. It is about working on "
+            "lifestyle to reduce the risk factors for the diseases of modern life. Food is a "
+            "fundamental pillar, but not the only one: stress management, physical activity and "
+            "your environment, social as well as personal, matter just as much. These are all "
+            "dimensions I take into account in how I support you.",
+        ]
 
     prof = 1 if lang == "fr" else 2
     haut = "../" * prof
@@ -654,6 +722,13 @@ def page_apropos(lang):
         '        <p style="color:#4A544C;line-height:1.65;font-size:.95rem;margin:0">'
         + d + "</p>\n      </div>"
         for nom, d in parcours)
+
+    def para(textes):
+        return "\n".join(
+            f'      <p style="color:#4A544C;line-height:1.8;margin:0 0 1.1rem;max-width:68ch">{t}</p>'
+            for t in textes)
+    histoire_html = para(histoire)
+    vision_html = para(vision)
 
     extra = bloc_json(donnees_lieu(lang))
     html = tete(lang, titre, desc, chemin, jumelle, prof, extra)
@@ -674,12 +749,26 @@ def page_apropos(lang):
   </div>
 </section>
 
+<section style="width:100%;background:#FBF8F1;border-top:1px solid #E6DECB">
+  <div class="wrap sct">
+    <h2 style="margin:0 0 1.4rem;font-size:clamp(1.8rem,3.2vw,2.4rem)">{t_histoire}</h2>
+{histoire_html}
+  </div>
+</section>
+
 <section style="width:100%;background:#E8EEE6">
   <div class="wrap sct">
     <h2 style="margin:0 0 1.4rem;font-size:clamp(1.8rem,3.2vw,2.4rem)">{t_approche}</h2>
     <ul style="list-style:none;margin:0;padding:0;max-width:640px">
 {puces}
     </ul>
+  </div>
+</section>
+
+<section style="width:100%;background:#FBF8F1;border-top:1px solid #E6DECB">
+  <div class="wrap sct">
+    <h2 style="margin:0 0 1.4rem;font-size:clamp(1.8rem,3.2vw,2.4rem)">{t_vision}</h2>
+{vision_html}
   </div>
 </section>
 
