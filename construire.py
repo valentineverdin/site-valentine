@@ -34,11 +34,11 @@ IDENTITE = {
 #   "enligne"   -> agenda Doctor Anytime
 #   "telephone" -> Delta n'apparait pas sur l'agenda Doctor Anytime
 LIEUX = [
-    ("CHIREC — Hôpital Delta", "Boulevard du Triomphe 201, 1160 Auderghem",
+    ("CHIREC, Hôpital Delta", "Boulevard du Triomphe 201, 1160 Auderghem",
      "CHIREC Delta", "telephone"),
     ("City Clinic Louise", "Avenue Louise 235b, 1050 Ixelles",
      "City Clinic Louise", "enligne"),
-    ("Uccle — CEDAD Medical Center", "Rue Beeckman 71, 1180 Uccle",
+    ("Uccle, CEDAD Medical Center", "Rue Beeckman 71, 1180 Uccle",
      "CEDAD Uccle", "enligne"),
 ]
 
@@ -226,7 +226,7 @@ FAQ_FR = [
      "qui vous permet de vous faire rembourser."),
     ("Faut-il une prescription de mon médecin ?",
      "Non, elle n'est pas obligatoire pour me consulter. Elle reste utile : avec une "
-     "prescription, votre mutuelle rembourse en général davantage de séances — entre 4 et 8 par an."),
+     "prescription, votre mutuelle rembourse en général davantage de séances, entre 4 et 8 par an."),
     ("Consultez-vous en visioconsultation ?",
      "Oui, depuis le monde entier, en français, en anglais et en italien. Le tarif est le même "
      "qu'en présentiel."),
@@ -235,7 +235,7 @@ FAQ_FR = [
      "choses. Le plus souvent, comptez 3 à 5 rendez-vous : mon objectif est de vous rendre "
      "autonome le plus rapidement possible."),
     ("Où se déroulent les consultations ?",
-     "À trois adresses bruxelloises : le CHIREC — Hôpital Delta (Boulevard du Triomphe 201, "
+     "À trois adresses bruxelloises : le CHIREC, Hôpital Delta (Boulevard du Triomphe 201, "
      "1160 Auderghem), la City Clinic Louise (Avenue Louise 235b, 1050 Ixelles) et le CEDAD "
      "Medical Center à Uccle (Rue Beeckman 71, 1180 Uccle). Et en visioconsultation."),
     ("Le Low FODMAP, est-ce un régime à vie ?",
@@ -263,10 +263,10 @@ FAQ_EN = [
     ("Will my health insurance reimburse me?",
      "Partly. The amount varies between Belgian mutuelles and can go up to €25 per consultation. "
      "I am not conventionné, so reimbursement goes through your complementary insurance. I give "
-     "you a care certificate at every consultation — that is the document you claim with."),
+     "you a care certificate at every consultation, that is the document you claim with."),
     ("Do I need a referral from my doctor?",
      "No, a referral is not required to see me. It is still useful: with one, your mutuelle "
-     "usually reimburses more sessions — typically between four and eight a year."),
+     "usually reimburses more sessions, typically between four and eight a year."),
     ("Do you consult online?",
      "Yes, from anywhere in the world, in English, French or Italian. The fee is the same as "
      "for an in-person consultation."),
@@ -275,14 +275,14 @@ FAQ_EN = [
      "More often, expect three to five appointments: my aim is to make you independent as "
      "quickly as possible."),
     ("Where do consultations take place?",
-     "At three addresses in Brussels: CHIREC — Delta Hospital (Boulevard du Triomphe 201, 1160 "
+     "At three addresses in Brussels: CHIREC, Delta Hospital (Boulevard du Triomphe 201, 1160 "
      "Auderghem), City Clinic Louise (Avenue Louise 235b, 1050 Ixelles) and the CEDAD Medical "
      "Center in Uccle (Rue Beeckman 71, 1180 Uccle). And online."),
     ("Is Low FODMAP a diet for life?",
-     "No — quite the opposite. The protocol runs in three phases: roughly four weeks of "
+     "No, quite the opposite. The protocol runs in three phases: roughly four weeks of "
      "elimination, then a guided reintroduction food group by food group, and finally your own "
      "personalised, sustainable and as varied as possible way of eating."),
-    ("I have my breath test results — can you help me make sense of them?",
+    ("I have my breath test results, can you help me make sense of them?",
      "Yes. I help you read your result and understand what separates SIBO (hydrogen), IMO "
      "(methane) and ISO (hydrogen sulfide), and what each of them means in practice for the way "
      "you eat. This draws on my own practice and on my work alongside gastroenterologists and "
@@ -329,7 +329,7 @@ def donnees_lieu(lang):
         "@context": "https://schema.org",
         "@type": "MedicalBusiness",
         "@id": f"{SITE}/#cabinet",
-        "name": "Valentine Verdin — " + ("Diététicienne-nutritionniste" if lang == "fr"
+        "name": "Valentine Verdin, " + ("Diététicienne-nutritionniste" if lang == "fr"
                                          else "Dietitian-nutritionist"),
         "url": SITE + ("/" if lang == "fr" else "/en/"),
         "email": IDENTITE["email"],
@@ -350,7 +350,7 @@ def donnees_lieu(lang):
 def page_tarifs(lang):
     if lang == "fr":
         chemin, jumelle = "/deroulement-et-tarifs/", "/en/how-it-works-fees/"
-        titre = "Tarifs et déroulement — Diététicienne à Bruxelles"
+        titre = "Tarifs et déroulement, Diététicienne à Bruxelles"
         desc = ("Tarifs, remboursement mutuelle et déroulement du suivi chez Valentine Verdin, "
                 "diététicienne-nutritionniste à Bruxelles. De 40 à 120 € selon la durée.")
         h1 = "Déroulement et tarifs"
@@ -360,7 +360,7 @@ def page_tarifs(lang):
         faq, titre_faq = FAQ_FR, "Questions fréquentes"
     else:
         chemin, jumelle = "/en/how-it-works-fees/", "/deroulement-et-tarifs/"
-        titre = "Fees and how it works — Dietitian in Brussels"
+        titre = "Fees and how it works, Dietitian in Brussels"
         desc = ("Fees, health insurance reimbursement and how the follow-up works with Valentine "
                 "Verdin, English-speaking dietitian in Brussels. From €40 to €120.")
         h1 = "How it works &amp; fees"
@@ -374,9 +374,9 @@ def page_tarifs(lang):
         ("Bilan initial · 60 min",
          "Votre histoire, vos symptômes, vos examens. On fait le point ensemble, en lien avec votre médecin."),
         ("Plan sur mesure",
-         "Besoin d'un cadre précis — nutrition du sport, objectif de perte de poids ? Je construis un plan tenant compte de vos goûts et de vos besoins."),
+         "Besoin d'un cadre précis, nutrition du sport, objectif de perte de poids ? Je construis un plan tenant compte de vos goûts et de vos besoins."),
         ("Personnalisation",
-         "Un service de consultance : on travaille ce dont vous avez besoin — coaching motivationnel, liste de courses, ou tout autre appui utile."),
+         "Un service de consultance : on travaille ce dont vous avez besoin, coaching motivationnel, liste de courses, ou tout autre appui utile."),
         ("Lien avec votre médecin",
          "Un courrier de suivi adressé à votre médecin après chaque bilan."),
     ]
@@ -384,9 +384,9 @@ def page_tarifs(lang):
         ("Initial assessment · 60 min",
          "Your history, your symptoms, your test results. We take stock together, in contact with your doctor."),
         ("A tailored plan",
-         "Need a precise framework — sports nutrition, a weight-loss goal? I build a plan around your tastes and your needs."),
+         "Need a precise framework, sports nutrition, a weight-loss goal? I build a plan around your tastes and your needs."),
         ("Personalisation",
-         "A consultancy service: we work on what you actually need — motivational coaching, a shopping list, or any other support."),
+         "A consultancy service: we work on what you actually need, motivational coaching, a shopping list, or any other support."),
         ("Link with your doctor",
          "A follow-up letter sent to your doctor after every assessment."),
     ]
@@ -443,7 +443,7 @@ def page_tarifs(lang):
 def page_rdv(lang):
     if lang == "fr":
         chemin, jumelle = "/rendez-vous/", "/en/book-an-appointment/"
-        titre = "Prendre rendez-vous — Diététicienne à Bruxelles"
+        titre = "Prendre rendez-vous, Diététicienne à Bruxelles"
         desc = ("Prenez rendez-vous avec Valentine Verdin, diététicienne-nutritionniste à "
                 "Bruxelles : Delta, Louise, Uccle ou en visioconsultation, en FR, EN et IT.")
         h1 = "Où souhaitez-vous consulter ?"
@@ -453,7 +453,7 @@ def page_rdv(lang):
         bouton = "Prendre rendez‑vous"
     else:
         chemin, jumelle = "/en/book-an-appointment/", "/rendez-vous/"
-        titre = "Book an appointment — Dietitian in Brussels"
+        titre = "Book an appointment, Dietitian in Brussels"
         desc = ("Book with Valentine Verdin, English-speaking dietitian in Brussels: Delta, "
                 "Louise, Uccle or online from anywhere in the world, in English or French.")
         h1 = "Where would you like to be seen?"
@@ -463,10 +463,10 @@ def page_rdv(lang):
         bouton = "Book an appointment"
 
     prof = 1 if lang == "fr" else 2
-    tel_txt = ("Rendez-vous par téléphone auprès du CHIREC \u2014 ce site n'apparaît pas "
+    tel_txt = ("Rendez-vous par téléphone auprès du CHIREC, ce site n'apparaît pas "
                "sur mon agenda en ligne."
                if lang == "fr" else
-               "By phone through CHIREC \u2014 this site is not on my online diary.")
+               "By phone through CHIREC, this site is not on my online diary.")
     tel_lien = ("Me contacter" if lang == "fr" else "Contact me")
     contact = "../contact/" if lang == "fr" else "../contact/"
     cartes = []
@@ -517,7 +517,7 @@ def page_contact(lang):
     i = IDENTITE
     if lang == "fr":
         chemin, jumelle = "/contact/", "/en/contact/"
-        titre = "Contact — Valentine Verdin, diététicienne à Bruxelles"
+        titre = "Contact, Valentine Verdin, diététicienne à Bruxelles"
         desc = ("Contactez Valentine Verdin, diététicienne-nutritionniste à Bruxelles : "
                 "e-mail, téléphone et trois adresses de consultation, à Delta, Louise et Uccle.")
         h1 = "Me contacter"
@@ -527,7 +527,7 @@ def page_contact(lang):
         t_langues = "Langues : français, anglais, italien."
     else:
         chemin, jumelle = "/en/contact/", "/contact/"
-        titre = "Contact — Valentine Verdin, dietitian in Brussels"
+        titre = "Contact, Valentine Verdin, dietitian in Brussels"
         desc = ("Contact Valentine Verdin, English-speaking dietitian in Brussels: email, phone "
                 "and three consultation addresses, at Delta, Louise and Uccle.")
         h1 = "Get in touch"
@@ -573,14 +573,14 @@ def page_contact(lang):
 def page_apropos(lang):
     if lang == "fr":
         chemin, jumelle = "/a-propos/", "/en/about/"
-        titre = "À propos — Valentine Verdin, diététicienne à Bruxelles"
+        titre = "À propos, Valentine Verdin, diététicienne à Bruxelles"
         desc = ("Parcours, formations et approche de Valentine Verdin, "
                 "diététicienne-nutritionniste à Bruxelles : IPL, ULB et certification "
                 "FODMAP Monash University.")
         h1 = "Comprendre d'abord, accompagner ensuite"
         intro = ("Je suis Valentine Verdin, diététicienne-nutritionniste à Bruxelles. Ma "
                  "conviction : derrière des symptômes digestifs ou hormonaux qui durent, il "
-                 "y a presque toujours une explication — et une alimentation à reconstruire, "
+                 "y a presque toujours une explication, et une alimentation à reconstruire, "
                  "avec méthode et sans culpabilité.")
         t_approche, t_parcours, t_spe = "Mon approche", "Mon parcours", "Spécialisations"
         approche = [
@@ -602,14 +602,14 @@ def page_apropos(lang):
         t_rdv = "Prendre rendez‑vous"
     else:
         chemin, jumelle = "/en/about/", "/a-propos/"
-        titre = "About — Valentine Verdin, dietitian in Brussels"
+        titre = "About, Valentine Verdin, dietitian in Brussels"
         desc = ("Background, training and approach of Valentine Verdin, English-speaking "
                 "dietitian in Brussels: IPL, ULB and the Monash University FODMAP "
                 "certification.")
         h1 = "Understand first, then support"
         intro = ("I am Valentine Verdin, a dietitian-nutritionist in Brussels. What I "
                  "believe: behind digestive or hormonal symptoms that drag on, there is "
-                 "almost always an explanation — and a way of eating to rebuild, with "
+                 "almost always an explanation, and a way of eating to rebuild, with "
                  "method and without guilt.")
         t_approche, t_parcours, t_spe = "My approach", "My background", "Areas of focus"
         approche = [
@@ -691,7 +691,7 @@ def page_apropos(lang):
 
 
 def page_404():
-    titre = "Page introuvable — Valentine Verdin"
+    titre = "Page introuvable, Valentine Verdin"
     desc = ("Cette page n'existe pas, ou bien elle a été déplacée. Retournez à l'accueil du site de "
             "Valentine Verdin, diététicienne-nutritionniste à Bruxelles.")
     html = tete("fr", titre, desc, "/404.html", "/en/", 0,
