@@ -604,7 +604,7 @@ def page_apropos(lang):
             ("Monash University",
              "programme FODMAP, la référence internationale, grande distinction"),
         ]
-        spe = ("SIBO, IMO et ISO (H2S), et interprétation du Breath test · méthode des "
+        spe = ("SIBO, IMO et ISO (H2S), et interprétation diététique du Breath test · méthode des "
                "8 étapes, développée par le diététicien comportementaliste Florian Saffer · "
                "nutrition anti-inflammatoire et longévité · nutrition du sport, formée par "
                "Nouchka Simic.")
@@ -669,7 +669,7 @@ def page_apropos(lang):
             ("Monash University",
              "FODMAP programme, the international reference, with high distinction"),
         ]
-        spe = ("SIBO, IMO and ISO (H2S), and breath test interpretation · the eight-step "
+        spe = ("SIBO, IMO and ISO (H2S), and dietary breath test interpretation · the eight-step "
                "method developed by behavioural dietitian Florian Saffer · "
                "anti-inflammatory nutrition and longevity · sports nutrition, trained by "
                "Nouchka Simic.")
