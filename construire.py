@@ -814,6 +814,34 @@ def article_sibo(lang):
             "cta_bouton": "Prendre rendez‑vous",
             "disclaimer": "Cet article est informatif et ne remplace pas un avis médical personnalisé.",
             "auteur_url": "/a-propos/",
+            "faq_titre": "Questions fréquentes",
+            "faq": [
+                ("Quelle est la différence entre le SIBO et le syndrome de l'intestin irritable ?",
+                 "Le syndrome de l'intestin irritable (SII) est un diagnostic posé sur les symptômes "
+                 "lorsque les examens ne montrent rien d'anormal. Le SIBO est une cause concrète et "
+                 "mesurable : une prolifération de bactéries dans l'intestin grêle, que l'on confirme "
+                 "par un test respiratoire. Une grande partie des personnes étiquetées « intestin "
+                 "irritable » présentent en réalité un SIBO ou un déséquilibre proche de la flore."),
+                ("Comment savoir si j'ai un SIBO ?",
+                 "Le SIBO se confirme par un test respiratoire, simple et non invasif : on avale un "
+                 "sucre, puis on souffle dans de petits tubes toutes les 20 minutes pendant environ "
+                 "deux heures, et on mesure l'hydrogène et le méthane expirés. Ce test distingue "
+                 "aussi le SIBO (hydrogène) de l'IMO (méthane)."),
+                ("Quels sont les symptômes du SIBO ?",
+                 "Les symptômes les plus fréquents sont les ballonnements, les gaz et une alternance "
+                 "entre constipation et diarrhée. Le SIBO s'accompagne souvent de signes généraux : "
+                 "fatigue, brouillard mental, fringales de sucre, troubles du sommeil, et parfois des "
+                 "carences en fer, en vitamine B12 ou en zinc."),
+                ("Le SIBO se soigne-t-il ?",
+                 "Oui. La prise en charge se fait par étapes : un régime pauvre en FODMAP en trois "
+                 "phases, un traitement pour assainir la flore (phytothérapie ou antibiotiques "
+                 "ciblés, selon le cas et toujours avec votre médecin), puis un travail sur l'axe "
+                 "intestin-cerveau. L'objectif n'est jamais de restreindre à vie."),
+                ("Faut-il arrêter le gluten en cas de SIBO ?",
+                 "Pas nécessairement. Dans le SIBO, le vrai déclencheur est souvent les fructanes et "
+                 "non le gluten. C'est pourquoi un pain au levain, dont les fructanes sont en partie "
+                 "dégradés par la fermentation, est souvent bien toléré."),
+            ],
         }
         blocs = [
             ("h2", "Le syndrome de l'intestin irritable : souvent un diagnostic « par défaut »"),
@@ -900,6 +928,32 @@ def article_sibo(lang):
             "cta_bouton": "Book an appointment",
             "disclaimer": "This article is informational and does not replace personalised medical advice.",
             "auteur_url": "/en/about/",
+            "faq_titre": "Frequently asked questions",
+            "faq": [
+                ("What is the difference between SIBO and irritable bowel syndrome?",
+                 "Irritable bowel syndrome (IBS) is diagnosed from symptoms when tests show nothing "
+                 "abnormal. SIBO is a concrete, measurable cause: an overgrowth of bacteria in the "
+                 "small intestine, confirmed with a breath test. A large share of people labelled "
+                 "with « irritable bowel » in fact have a SIBO or a related imbalance of the flora."),
+                ("How do I know if I have SIBO?",
+                 "SIBO is confirmed with a breath test, simple and non-invasive: you swallow a sugar, "
+                 "then breathe into small tubes every 20 minutes for about two hours, and the exhaled "
+                 "hydrogen and methane are measured. The test also tells SIBO (hydrogen) apart from "
+                 "IMO (methane)."),
+                ("What are the symptoms of SIBO?",
+                 "The most common symptoms are bloating, gas and alternating constipation and "
+                 "diarrhoea. SIBO often comes with general signs too: fatigue, brain fog, sugar "
+                 "cravings, disturbed sleep, and sometimes deficiencies in iron, vitamin B12 or zinc."),
+                ("Can SIBO be treated?",
+                 "Yes. Treatment is done step by step: a three-phase low-FODMAP diet, treatment to "
+                 "rebalance the flora (herbal medicine or targeted antibiotics, depending on the case "
+                 "and always with your doctor), then work on the gut-brain axis. The goal is never to "
+                 "restrict for life."),
+                ("Do I have to give up gluten with SIBO?",
+                 "Not necessarily. In SIBO the real trigger is often the fructans rather than gluten. "
+                 "That is why sourdough bread, whose fructans are partly broken down by fermentation, "
+                 "is often well tolerated."),
+            ],
         }
         blocs = [
             ("h2", "Irritable bowel syndrome: often a diagnosis « by default »"),
@@ -1004,9 +1058,35 @@ def article_json(meta, lang):
         "dateModified": meta["date_iso"],
         "inLanguage": "fr-BE" if lang == "fr" else "en",
         "author": {"@type": "Person", "name": "Valentine Verdin",
+                   "jobTitle": "Diététicienne-nutritionniste" if lang == "fr"
+                   else "Dietitian-nutritionist",
                    "url": SITE + meta["auteur_url"]},
         "publisher": {"@type": "Organization", "name": IDENTITE["societe"]},
+        "about": [
+            {"@type": "MedicalCondition", "name": "SIBO"},
+            {"@type": "MedicalCondition",
+             "name": "Syndrome de l'intestin irritable" if lang == "fr"
+             else "Irritable bowel syndrome"},
+        ],
+        "keywords": ("SIBO, IMO, SII, syndrome de l'intestin irritable, FODMAP, microbiote, "
+                     "test respiratoire, ballonnements" if lang == "fr"
+                     else "SIBO, IMO, IBS, irritable bowel syndrome, FODMAP, gut microbiome, "
+                     "breath test, bloating"),
         "mainEntityOfPage": f"{SITE}{meta['chemin']}",
+    }, ensure_ascii=False, indent=2)
+
+
+def faq_json(meta, lang):
+    import json
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": "fr-BE" if lang == "fr" else "en",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in meta["faq"]
+        ],
     }, ensure_ascii=False, indent=2)
 
 
@@ -1017,7 +1097,11 @@ def page_article(fabrique, lang):
     retour = "../"            # l'index du blog est le dossier parent
     retour_txt = "← Tous les articles" if lang == "fr" else "← All articles"
     par = "Par" if lang == "fr" else "By"
-    extra = bloc_json(article_json(meta, lang))
+    faq_items = "\n".join(
+        f'    <h3 style="margin:1.9rem 0 .5rem;font-size:1.15rem;color:#2F3A33">{q}</h3>\n'
+        f'    <p style="color:#39433C;line-height:1.8;margin:0 0 .4rem">{a}</p>'
+        for q, a in meta["faq"])
+    extra = bloc_json(article_json(meta, lang)) + bloc_json(faq_json(meta, lang))
     html = tete(lang, meta["titre"], meta["desc"], meta["chemin"], meta["jumelle"], prof, extra)
     html += entete(lang, prof, meta["jumelle"])
     html += f"""<main>
@@ -1038,6 +1122,13 @@ def page_article(fabrique, lang):
 <section style="width:100%;background:#FBF8F1;border-top:1px solid #E6DECB">
   <div class="wrap sct" style="max-width:720px">
 {rendre_blocs(blocs, haut)}
+  </div>
+</section>
+
+<section style="width:100%;background:#F6F1E9;border-top:1px solid #E6DECB">
+  <div class="wrap sct" style="max-width:720px">
+    <h2 style="margin:0 0 .4rem;font-size:clamp(1.5rem,2.8vw,2rem)">{meta['faq_titre']}</h2>
+{faq_items}
   </div>
 </section>
 
