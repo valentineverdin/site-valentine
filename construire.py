@@ -599,10 +599,10 @@ def page_apropos(lang):
             "Un accompagnement en français, en anglais et en italien",
         ]
         parcours = [
-            ("Institut Paul Lambin (IPL)", "formation en diététique"),
-            ("Université libre de Bruxelles (ULB)", "grande distinction"),
+            ("Institut Paul Lambin (IPL)", "bachelier en nutrition et diététique"),
+            ("Université libre de Bruxelles (ULB)", "nutrition humaine, grande distinction"),
             ("Monash University",
-             "certification au programme FODMAP, la référence internationale"),
+             "programme FODMAP, la référence internationale, grande distinction"),
         ]
         spe = ("SIBO, IMO et ISO (H2S), et interprétation du Breath test · méthode des "
                "8 étapes, développée par le diététicien comportementaliste Florian Saffer · "
@@ -664,10 +664,10 @@ def page_apropos(lang):
             "Care in English, French and Italian",
         ]
         parcours = [
-            ("Institut Paul Lambin (IPL)", "training in dietetics"),
-            ("Université libre de Bruxelles (ULB)", "graduated with distinction"),
+            ("Institut Paul Lambin (IPL)", "bachelor's degree in nutrition and dietetics"),
+            ("Université libre de Bruxelles (ULB)", "human nutrition, with high distinction"),
             ("Monash University",
-             "certified in the FODMAP programme, the international reference"),
+             "FODMAP programme, the international reference, with high distinction"),
         ]
         spe = ("SIBO, IMO and ISO (H2S), and breath test interpretation · the eight-step "
                "method developed by behavioural dietitian Florian Saffer · "
