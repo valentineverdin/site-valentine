@@ -1215,6 +1215,32 @@ def page_blog(lang):
     return chemin, html
 
 
+# Anciennes adresses (vestiges d'un ancien lien interne) redirigées vers la bonne page.
+REDIRECTIONS = {
+    "/book-an-appointment/": "/en/book-an-appointment/",
+    "/how-it-works-fees/": "/en/how-it-works-fees/",
+    "/about/": "/en/about/",
+}
+
+
+def page_redirection(cible):
+    url = SITE + cible
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="en">\n<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<meta name="robots" content="noindex">\n'
+        "<title>Redirection</title>\n"
+        f'<link rel="canonical" href="{url}">\n'
+        f'<meta http-equiv="refresh" content="0; url={url}">\n'
+        f'<script>location.replace("{url}");</script>\n'
+        "</head>\n<body>\n"
+        f'<p>This page has moved. <a href="{url}">Continue to this page</a>.</p>\n'
+        "</body>\n</html>\n"
+    )
+
+
 def page_404():
     titre = "Page introuvable, Valentine Verdin"
     desc = ("Cette page n'existe pas, ou bien elle a été déplacée. Retournez à l'accueil du site de "
@@ -1292,6 +1318,9 @@ def main():
             produites.append((chemin, ecrire(chemin, html)))
     chemin, html = page_404()
     produites.append((chemin, ecrire(chemin, html)))
+
+    for ancienne, cible in REDIRECTIONS.items():
+        produites.append((ancienne, ecrire(ancienne, page_redirection(cible))))
 
     open(os.path.join(RACINE, "favicon.svg"), "w", encoding="utf-8").write(FAVICON)
 

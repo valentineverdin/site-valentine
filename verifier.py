@@ -41,6 +41,9 @@ def attribut(html, balise, cle, valeur):
 def controler(chemin):
     nom = os.path.relpath(chemin, RACINE)
     html = open(chemin, encoding="utf-8").read()
+    # Pages de redirection (meta refresh) : pas de contenu propre, exemptées des contrôles.
+    if re.search(r'<meta[^>]*http-equiv=["\']refresh["\']', html, re.I):
+        return nom, []
     noindex = re.search(r'<meta[^>]*name=["\']robots["\'][^>]*noindex', html, re.I)
     soucis = []
 
