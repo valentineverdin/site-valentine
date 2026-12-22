@@ -80,6 +80,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/"/>
   </url>
   <url>
+    <loc>https://www.valentineverdin.be/blog/endometriose-et-alimentation/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/endometriose-et-alimentation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/endometriosis-and-diet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/endometriose-et-alimentation/"/>
+  </url>
+  <url>
     <loc>https://www.valentineverdin.be/en/blog/</loc>
     <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/"/>
@@ -90,5 +96,11 @@
     <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/sibo-or-ibs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/sibo-ou-intestin-irritable/"/>
+  </url>
+  <url>
+    <loc>https://www.valentineverdin.be/en/blog/endometriosis-and-diet/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.valentineverdin.be/blog/endometriose-et-alimentation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valentineverdin.be/en/blog/endometriosis-and-diet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valentineverdin.be/blog/endometriose-et-alimentation/"/>
   </url>
 </urlset>

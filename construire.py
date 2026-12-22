@@ -1018,8 +1018,267 @@ def article_sibo(lang):
     return meta, blocs
 
 
+def article_endometriose(lang):
+    """Contenu de l'article Endométriose (Partie I), FR + EN. Texte de Valentine, adapté grand public."""
+    if lang == "fr":
+        meta = {
+            "chemin": "/blog/endometriose-et-alimentation/",
+            "jumelle": "/en/blog/endometriosis-and-diet/",
+            "titre": "Endométriose et alimentation : par où commencer ?",
+            "desc": ("Endométriose et alimentation : les bases d'une assiette méditerranéenne "
+                     "anti-inflammatoire, les régimes d'exclusion à éviter et le rôle des compléments."),
+            "h1": "Endométriose et alimentation : par où commencer ?",
+            "date_iso": "2026-12-22", "date_aff": "22 décembre 2026",
+            "lede": ("L'endométriose est une maladie gynécologique chronique, inflammatoire et "
+                     "œstrogéno-dépendante, dont les symptômes varient beaucoup d'une femme à "
+                     "l'autre. Et si l'alimentation pouvait aider à soutenir votre organisme au "
+                     "quotidien ?"),
+            "hero_alt": "Une femme sereine en extérieur, dans une lumière douce et naturelle",
+            "cta_titre": "Vous vivez avec l'endométriose ?",
+            "cta_texte": ("Un accompagnement personnalisé peut vous aider à adapter votre "
+                          "alimentation à vos symptômes, sans restriction inutile, et à retrouver "
+                          "du confort au quotidien."),
+            "cta_bouton": "Prendre rendez‑vous",
+            "disclaimer": "Cet article est informatif et ne remplace pas un avis médical personnalisé.",
+            "auteur_url": "/a-propos/",
+            "faq_titre": "Questions fréquentes",
+            "faq": [
+                ("L'alimentation peut-elle guérir l'endométriose ?",
+                 "Non. Aucune alimentation ne guérit l'endométriose. Une alimentation adaptée, de "
+                 "type méditerranéen anti-inflammatoire, peut toutefois participer au bien-être "
+                 "général et aider à apaiser certains symptômes, dans une logique de confort et de "
+                 "prévention."),
+                ("Quelle alimentation privilégier en cas d'endométriose ?",
+                 "Une base méditerranéenne : beaucoup de légumes et de fruits, de bonnes graisses "
+                 "(huile d'olive, poissons gras, oléagineux), des féculents complets et des "
+                 "légumineuses, en cuisinant maison et en limitant les produits ultra-transformés, "
+                 "les sucres ajoutés et l'alcool."),
+                ("Faut-il arrêter le gluten ou le lactose en cas d'endométriose ?",
+                 "Pas sans diagnostic. En l'absence d'intolérance ou de maladie avérée, supprimer "
+                 "le gluten ou le lactose n'a pas d'efficacité démontrée et peut appauvrir "
+                 "l'alimentation. Mieux vaut en parler à un diététicien avant toute exclusion."),
+                ("Les compléments alimentaires sont-ils utiles contre l'endométriose ?",
+                 "À ce jour, aucun complément n'a prouvé de bénéfice constant sur la douleur. "
+                 "Oméga-3, vitamine D, magnésium, curcumine ou probiotiques agissent surtout sur "
+                 "des marqueurs de l'inflammation. Tout complément doit être décidé avec un "
+                 "professionnel de santé."),
+            ],
+        }
+        blocs = [
+            ("p", "L'alimentation suscite aujourd'hui un intérêt croissant dans le cadre de "
+                  "l'endométriose : plusieurs mécanismes impliqués (inflammation chronique, stress "
+                  "oxydatif, métabolisme des œstrogènes, microbiote intestinal) pourraient être "
+                  "influencés par nos habitudes alimentaires."),
+            ("p", "Sans permettre de guérir la maladie, une alimentation adaptée peut participer "
+                  "au bien-être général et aider à apaiser les symptômes digestifs parfois "
+                  "associés. Les principes présentés ici ne relèvent donc pas d'une démarche "
+                  "thérapeutique, mais de <strong>confort et de prévention</strong>."),
+            ("h2", "Le socle : une alimentation méditerranéenne « anti-inflammatoire »"),
+            ("p", "L'objectif n'est pas de suivre un régime strict, mais d'adopter une alimentation "
+                  "équilibrée et protectrice, qui aide à réguler les mécanismes inflammatoires de "
+                  "l'organisme."),
+            ("img", "sibo-legumes.jpg", "Une salade de légumes frais et colorés sur une table en bois"),
+            ("h3", "Un bon rythme alimentaire"),
+            ("ul", [
+                "3 repas principaux à heures régulières ; au besoin, 1 à 3 collations saines "
+                "(fruits, laitages, fruits à coque non salés, non sucrés et non grillés).",
+                "Planifiez vos repas à l'avance pour limiter les choix impulsifs et de moindre qualité.",
+                "Mangez au calme, lentement, à table et sans écran, en prenant le temps de bien mâcher.",
+            ]),
+            ("h3", "Les bonnes graisses à privilégier"),
+            ("ul", [
+                "Pour la cuisson : huile d'olive, de tournesol « oléique » ou d'arachide.",
+                "À froid : colza, cameline, noix, chanvre, lin, ou un mélange d'huiles.",
+                "Noix, amandes, noisettes, pistaches, graines et purées d'oléagineux "
+                "(non sucrées, non salées, non grillées).",
+                "L'avocat.",
+                "Poissons et fruits de mer : au moins 200 g par semaine, dont 1 fois du poisson "
+                "gras (sardine, hareng, maquereau, saumon…).",
+                "Volaille sans la peau (poulet, dinde) et lapin.",
+            ]),
+            ("h3", "Les graisses à réduire"),
+            ("ul", [
+                "Limitez les viandes rouges à environ 300 g par semaine, surtout les morceaux "
+                "gras ; préférez poisson, volaille sans peau, lapin, et des alternatives végétales "
+                "non transformées (tofu, tempeh, seitan, légumineuses).",
+                "Choisissez des laitages demi-écrémés ou écrémés, et limitez les fromages à plus "
+                "de 30 g de matière grasse pour 100 g.",
+                "Évitez les huiles tropicales (coco, palme), le beurre cuit, le saindoux et les "
+                "margarines solides.",
+                "Limitez fortement les plats préparés, sauces industrielles, biscuits, "
+                "viennoiseries, fritures et charcuteries transformées.",
+                "Limitez les aliments riches en cholestérol (abats, jaunes d'œufs) : 7 œufs "
+                "maximum par semaine, de préférence enrichis en oméga-3.",
+            ]),
+            ("h3", "Fibres et antioxydants, en quantité"),
+            ("img", "orange-sanguine.jpg", "Une orange sanguine pelée et un jus frais sur une planche en bois"),
+            ("ul", [
+                "2 portions de fruits frais par jour (environ 250 g), de préférence locaux et de saison.",
+                "Des légumes au moins 2 fois par jour (au minimum 300 g), locaux et de saison.",
+                "Des légumineuses au moins 2 fois par semaine (lentilles, pois chiches, pois "
+                "cassés, fèves, haricots secs).",
+                "Des féculents complets (pain complet, avoine, riz complet, boulgour, quinoa, "
+                "pâtes complètes…), au moins un produit complet par jour.",
+                "Une poignée (20 à 30 g) de fruits à coque et/ou de graines chaque jour.",
+            ]),
+            ("h3", "Les bons réflexes au quotidien"),
+            ("ul", [
+                "Cuisinez le plus souvent maison, à base d'aliments bruts (frais ou surgelés non préparés).",
+                "Hydratez-vous : 1 à 2 litres d'eau par jour.",
+                "Évitez les boissons sucrées ou édulcorées (sodas, boissons énergisantes, jus, sirops).",
+                "Limitez les sucres ajoutés et, pour votre santé, évitez l'alcool.",
+            ]),
+            ("h2", "Attention aux régimes d'exclusion inutiles"),
+            ("p", "Sans gluten, sans lactose, exclusions sur base de prises de sang… ces régimes "
+                  "sont souvent présentés comme bénéfiques pour l'endométriose. Pourtant, en "
+                  "l'absence d'une intolérance ou d'une maladie diagnostiquée, leur efficacité "
+                  "n'est pas démontrée. Ces restrictions compliquent inutilement l'alimentation, "
+                  "réduisent sa diversité, augmentent le risque de carences, et peuvent générer "
+                  "stress, frustration et une relation plus difficile avec la nourriture."),
+            ("h2", "Compléments alimentaires : des promesses souvent exagérées"),
+            ("p", "De nombreux compléments sont proposés aux femmes atteintes d'endométriose. À ce "
+                  "jour, il n'existe pas de preuve scientifique solide de leurs bénéfices. "
+                  "Oméga-3, vitamine D, magnésium, curcumine, probiotiques : les données montrent "
+                  "surtout un effet sur les marqueurs de l'inflammation, pas de bénéfice constant "
+                  "sur la douleur, et les dosages efficaces ne sont pas établis."),
+            ("callout", "À retenir : un complément ne remplace ni un traitement ni une "
+                        "alimentation adaptée. Forme, dose et durée se décident toujours avec un "
+                        "professionnel de santé formé, en tenant compte de vos traitements et de "
+                        "vos besoins réels."),
+            ("h2", "En résumé"),
+            ("p", "Pas de régime miracle ni d'interdits à vie. Une base méditerranéenne, riche en "
+                  "végétaux, en bonnes graisses et en fibres, cuisinée maison, suffit à soutenir "
+                  "votre organisme, dans une logique de confort et de prévention. Avant toute "
+                  "exclusion ou complément, parlez-en à votre médecin ou à votre diététicien."),
+        ]
+    else:
+        meta = {
+            "chemin": "/en/blog/endometriosis-and-diet/",
+            "jumelle": "/blog/endometriose-et-alimentation/",
+            "titre": "Endometriosis and diet: where to start?",
+            "desc": ("Endometriosis and diet: the basics of an anti-inflammatory Mediterranean "
+                     "plate, the exclusion diets to avoid and the real role of supplements."),
+            "h1": "Endometriosis and diet: where to start?",
+            "date_iso": "2026-12-22", "date_aff": "22 December 2026",
+            "lede": ("Endometriosis is a chronic, inflammatory and oestrogen-dependent "
+                     "gynaecological condition, whose symptoms vary widely from one woman to "
+                     "another. What if the way you eat could help support your body day to day?"),
+            "hero_alt": "A calm woman outdoors in soft, natural light",
+            "cta_titre": "Living with endometriosis?",
+            "cta_texte": ("Personalised support can help you adapt your diet to your symptoms, "
+                          "without needless restriction, and regain comfort day to day."),
+            "cta_bouton": "Book an appointment",
+            "disclaimer": "This article is informational and does not replace personalised medical advice.",
+            "auteur_url": "/en/about/",
+            "faq_titre": "Frequently asked questions",
+            "faq": [
+                ("Can diet cure endometriosis?",
+                 "No. No diet cures endometriosis. An appropriate diet, of the anti-inflammatory "
+                 "Mediterranean type, can however support your general wellbeing and help ease "
+                 "some symptoms, within a logic of comfort and prevention."),
+                ("What should I eat with endometriosis?",
+                 "A Mediterranean base: plenty of vegetables and fruit, good fats (olive oil, oily "
+                 "fish, nuts and seeds), wholegrain starches and legumes, cooking at home and "
+                 "limiting ultra-processed foods, added sugars and alcohol."),
+                ("Should I give up gluten or lactose with endometriosis?",
+                 "Not without a diagnosis. Without a proven intolerance or condition, cutting out "
+                 "gluten or lactose has no demonstrated benefit and can impoverish your diet. It "
+                 "is better to speak to a dietitian before any exclusion."),
+                ("Are food supplements useful for endometriosis?",
+                 "To date, no supplement has shown a consistent benefit on pain. Omega-3, vitamin "
+                 "D, magnesium, curcumin or probiotics mainly act on markers of inflammation. Any "
+                 "supplement should be decided with a health professional."),
+            ],
+        }
+        blocs = [
+            ("p", "Diet is attracting growing interest in the context of endometriosis: several "
+                  "mechanisms involved (chronic inflammation, oxidative stress, oestrogen "
+                  "metabolism, the gut microbiome) could be influenced by our eating habits."),
+            ("p", "Without curing the disease, a suitable diet can support general wellbeing and "
+                  "help ease the digestive symptoms sometimes associated with it. The principles "
+                  "presented here are therefore not a therapeutic approach, but one of "
+                  "<strong>comfort and prevention</strong>."),
+            ("h2", "The foundation: an anti-inflammatory Mediterranean diet"),
+            ("p", "The goal is not to follow a strict diet, but to adopt a balanced, protective "
+                  "way of eating that helps regulate the body's inflammatory mechanisms."),
+            ("img", "sibo-legumes.jpg", "A fresh, colourful vegetable salad on a wooden table"),
+            ("h3", "A good eating rhythm"),
+            ("ul", [
+                "3 main meals at regular times; if needed, 1 to 3 healthy snacks (fruit, dairy, "
+                "nuts that are unsalted, unsweetened and unroasted).",
+                "Plan your meals ahead to limit impulsive, lower-quality choices.",
+                "Eat calmly, slowly, at the table and without screens, taking time to chew well.",
+            ]),
+            ("h3", "The good fats to favour"),
+            ("ul", [
+                "For cooking: olive oil, high-oleic sunflower oil or groundnut oil.",
+                "Cold (dressings): rapeseed, camelina, walnut, hemp, flaxseed, or a blend of oils.",
+                "Walnuts, almonds, hazelnuts, pistachios, seeds and nut butters (unsweetened, "
+                "unsalted, unroasted).",
+                "Avocado.",
+                "Fish and seafood: at least 200 g a week, including oily fish once (sardine, "
+                "herring, mackerel, salmon…).",
+                "Poultry without the skin (chicken, turkey) and rabbit.",
+            ]),
+            ("h3", "The fats to cut back on"),
+            ("ul", [
+                "Limit red meat to about 300 g a week, especially fatty cuts; prefer fish, "
+                "skinless poultry, rabbit, and unprocessed plant alternatives (tofu, tempeh, "
+                "seitan, legumes).",
+                "Choose semi-skimmed or skimmed dairy, and limit cheeses with more than 30 g of "
+                "fat per 100 g.",
+                "Avoid tropical oils (coconut, palm), cooked butter, lard and solid margarines.",
+                "Strongly limit ready meals, industrial sauces, biscuits, pastries, fried foods "
+                "and processed deli meats.",
+                "Limit foods high in cholesterol (offal, egg yolks): 7 eggs a week at most, "
+                "ideally enriched with omega-3.",
+            ]),
+            ("h3", "Fibre and antioxidants, in plenty"),
+            ("img", "orange-sanguine.jpg", "A peeled blood orange and a fresh juice on a wooden board"),
+            ("ul", [
+                "2 portions of fresh fruit a day (about 250 g), ideally local and seasonal.",
+                "Vegetables at least twice a day (at least 300 g), local and seasonal.",
+                "Legumes at least twice a week (lentils, chickpeas, split peas, broad beans, "
+                "dried beans).",
+                "Wholegrain starches (wholemeal bread, oats, brown rice, bulgur, quinoa, "
+                "wholewheat pasta…), at least one wholegrain food a day.",
+                "A handful (20 to 30 g) of nuts and/or seeds each day.",
+            ]),
+            ("h3", "Everyday good habits"),
+            ("ul", [
+                "Cook at home as often as possible, from whole foods (fresh or plain frozen).",
+                "Stay hydrated: 1 to 2 litres of water a day.",
+                "Avoid sugary or sweetened drinks (sodas, energy drinks, juices, syrups).",
+                "Limit added sugars and, for your health, avoid alcohol.",
+            ]),
+            ("h2", "Beware of needless exclusion diets"),
+            ("p", "Gluten-free, lactose-free, exclusions based on blood tests… these diets are "
+                  "often presented as beneficial for endometriosis. Yet, without a diagnosed "
+                  "intolerance or condition, their effectiveness is not demonstrated. These "
+                  "restrictions needlessly complicate eating, reduce its diversity, increase the "
+                  "risk of deficiencies, and can create stress, frustration and a more difficult "
+                  "relationship with food."),
+            ("h2", "Food supplements: often overblown promises"),
+            ("p", "Many supplements are offered to women with endometriosis. To date, there is no "
+                  "solid scientific proof of their benefits. Omega-3, vitamin D, magnesium, "
+                  "curcumin, probiotics: the data mainly show an effect on markers of "
+                  "inflammation, no consistent benefit on pain, and effective doses are not "
+                  "established."),
+            ("callout", "Keep in mind: a supplement replaces neither treatment nor a suitable "
+                        "diet. Form, dose and duration should always be decided with a trained "
+                        "health professional, taking your treatments and real needs into account."),
+            ("h2", "In short"),
+            ("p", "No miracle diet and no lifelong bans. A Mediterranean base, rich in plants, "
+                  "good fats and fibre, cooked at home, is enough to support your body, within a "
+                  "logic of comfort and prevention. Before any exclusion or supplement, speak to "
+                  "your doctor or dietitian."),
+        ]
+    meta["hero"] = "femme-nature.jpg"
+    return meta, blocs
+
+
 # Liste des articles (du plus récent au plus ancien), pour l'index du blog.
-ARTICLES = [article_sibo]
+ARTICLES = [article_endometriose, article_sibo]
 
 
 def rendre_blocs(blocs, haut):
@@ -1027,6 +1286,8 @@ def rendre_blocs(blocs, haut):
     for b in blocs:
         if b[0] == "h2":
             out.append(f'    <h2 style="margin:2.6rem 0 .8rem;font-size:clamp(1.5rem,2.6vw,1.9rem)">{b[1]}</h2>')
+        elif b[0] == "h3":
+            out.append(f'    <h3 style="margin:2rem 0 .6rem;font-size:clamp(1.2rem,2.1vw,1.45rem);color:#2F3A33">{b[1]}</h3>')
         elif b[0] == "p":
             out.append(f'    <p style="color:#39433C;line-height:1.8;margin:0 0 1.1rem">{b[1]}</p>')
         elif b[0] == "ul":
